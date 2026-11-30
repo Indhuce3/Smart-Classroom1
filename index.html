@@ -29,15 +29,15 @@
         @keyframes blink { 50% { opacity: 0.3; } }
 
         .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-bottom: 30px; }
-        .card { background: rgba(255, 255, 255, 0.95); padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); display: flex; flex-direction: column; position: relative; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); border: 1px solid rgba(255,255,255,0.5); backdrop-filter: blur(10px); opacity: 0; animation: cardEntry 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .card { background: rgba(255, 255, 255, 0.95); padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); display: flex; flex-direction: column; position: relative; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); border: 1px solid rgba(255,255,255,0.5); backdrop-filter: blur(10px); opacity: 0; animation: cardEntry 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; overflow: hidden; }
         .card:nth-child(1) { animation-delay: 0.1s; } .card:nth-child(2) { animation-delay: 0.2s; } .card:nth-child(3) { animation-delay: 0.3s; } .card:nth-child(4) { animation-delay: 0.4s; } .card:nth-child(5) { animation-delay: 0.5s; } .card:nth-child(6) { animation-delay: 0.6s; }
         @keyframes cardEntry { 0% { opacity: 0; transform: translateY(30px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
         .card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
         
-        .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
-        .icon-box { width: 50px; height: 50px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 22px; transition: 0.3s; z-index: 2; }
-        .card h3 { font-size: 15px; color: #64748b; font-weight: 600; z-index: 2; }
-        .card .value { font-size: 36px; font-weight: 700; color: #0f172a; margin-bottom: 15px; display: flex; align-items: baseline; gap: 5px; transition: 0.3s; z-index: 2;}
+        .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; z-index: 3; position: relative; }
+        .icon-box { width: 60px; height: 60px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 28px; transition: 0.3s; z-index: 3; position: relative; }
+        .card h3 { font-size: 15px; color: #64748b; font-weight: 600; z-index: 3; position: relative; }
+        .card .value { font-size: 36px; font-weight: 700; color: #0f172a; margin-bottom: 15px; display: flex; align-items: baseline; gap: 5px; transition: 0.3s; z-index: 3; position: relative; }
         .card .value.updated { animation: popNumber 0.4s ease-out; color: #3b82f6; }
         @keyframes popNumber { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
         .card .value small { font-size: 16px; color: #94a3b8; font-weight: 500; }
@@ -47,73 +47,91 @@
         .card.energy .icon-box { background: #dcfce7; color: #22c55e; }
 
         .card.control-card { border: 2px solid transparent; }
+
+        /* =========================================
+           💡 SMART LIGHT ANIMATION 
+           ========================================= */
+        .card.light.on { 
+            border-color: #facc15; 
+            background: #fefce8; 
+            box-shadow: 0 0 35px rgba(250, 204, 21, 0.6);
+        }
+        .card.light.on::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(253, 224, 71, 0.4) 0%, transparent 70%);
+            animation: lightPulse 2s infinite alternate;
+            z-index: 1;
+        }
+        .card.light.on .icon-box { 
+            background: #fef08a; color: #ca8a04; 
+            box-shadow: 0 0 20px #fde047, 0 0 10px #fef08a inset;
+            animation: glowLight 1s infinite alternate; 
+        }
+        .card.light.on .icon-box i { text-shadow: 0 0 15px #ca8a04; }
         
-        /* Light Animation */
-        .card.light.on { border-color: #facc15; background: #fefce8; }
-        .card.light.on .icon-box { background: #fef08a; color: #ca8a04; animation: glowLight 1.5s infinite alternate; }
-        .card.light.off .icon-box { background: #f1f5f9; color: #94a3b8; }
-        @keyframes glowLight { 0% { box-shadow: 0 0 5px #fde047; } 100% { box-shadow: 0 0 25px #fde047, 0 0 10px #fef08a inset; } }
+        @keyframes lightPulse {
+            0% { transform: scale(0.8); opacity: 0.6; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+        @keyframes glowLight {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
 
-        /* Fan Animation */
-        .card.fan.on { border-color: #22d3ee; background: #ecfeff; }
-        .card.fan.on .icon-box { background: #a5f3fc; color: #0891b2; }
-        .card.fan.on .icon-box i { animation: spin 1s linear infinite; }
-        .card.fan.off .icon-box { background: #f1f5f9; color: #94a3b8; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
+        /* =========================================
+           🌀 SMART FAN ANIMATION (FIXED & BIGGER)
+           ========================================= */
+        .card.fan.on { 
+            border-color: #22d3ee; 
+            background: #ecfeff; 
+            box-shadow: 0 0 35px rgba(34, 211, 238, 0.5);
+        }
+        .card.fan.on::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(165, 243, 252, 0.5), transparent);
+            animation: fanWind 1.5s linear infinite;
+            z-index: 1;
+        }
+        .card.fan.on .icon-box { 
+            background: #a5f3fc; color: #0891b2; 
+            box-shadow: 0 0 25px #67e8f9;
+        }
+        
+        /* ஐகான் பெரிசா + வேகமா சுத்தும் */
+        .card.fan.on .icon-box i { 
+            font-size: 36px;
+            animation: spinFast 0.3s linear infinite; 
+            text-shadow: 0 0 15px #0891b2;
+        }
+        
+        @keyframes fanWind { 100% { transform: rotate(360deg); } }
+        @keyframes spinFast { 100% { transform: rotate(360deg); } }
 
-        /* 🌟 NEW Projector Screen Animation 🌟 */
-        .card.proj { overflow: hidden; border: 2px solid transparent; position: relative; }
+        /* =========================================
+           🎥 PROJECTOR ANIMATION 
+           ========================================= */
         .card.proj .icon-box { background: #f3e8ff; color: #a855f7; }
-        
         .card.proj.on {
             border-color: #a855f7;
-            background: #0f172a; /* ஸ்கிரீன் இருட்டா இருக்கும் */
-            box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
-            color: white;
+            background: #0f172a;
+            box-shadow: 0 0 35px rgba(168, 85, 247, 0.5);
         }
-        
-        /* ப்ரொஜெக்டர் ON ஆனா கார்டுல தோன்றும் ஸ்கேன் லைன் (Scan Line) */
         .card.proj.on::after {
-            content: '';
-            position: absolute;
-            top: -100%;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, transparent, rgba(168, 85, 247, 0.5), transparent);
-            animation: scanline 2s linear infinite;
-            z-index: 1;
-            pointer-events: none;
+            content: ''; position: absolute; top: -100%; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(168, 85, 247, 0.6), transparent);
+            animation: scanline 2s linear infinite; z-index: 1;
         }
-
-        @keyframes scanline {
-            0% { top: -100%; }
-            100% { top: 100%; }
-        }
-
-        /* ON ஆனதும் Text வெள்ளையா மாறும் */
         .card.proj.on h3, .card.proj.on .value { color: white; }
         .card.proj.on .icon-box { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+        .card.proj.on .icon-box i { animation: projPulse 1.5s infinite alternate; }
 
-        /* ப்ரொஜெக்டர் ஸ்கிரீன் லைட் (Radial Glow) */
-        .card.proj.on::before {
-            content: '';
-            position: absolute;
-            top: -50%; left: -50%; width: 200%; height: 200%;
-            background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 60%);
-            z-index: 1;
-        }
-
-        /* வீடியோ ஐகான் பல்ஸ் ஆகும் */
-        .card.proj.on .icon-box i {
-            animation: projPulse 1.5s infinite alternate;
-        }
+        @keyframes scanline { 0% { top: -100%; } 100% { top: 100%; } }
         @keyframes projPulse {
             0% { transform: scale(1); text-shadow: 0 0 5px #a855f7; }
             100% { transform: scale(1.1); text-shadow: 0 0 20px #d8b4fe; }
         }
 
-        .card-controls { display: flex; gap: 10px; margin-top: auto; z-index: 2; position: relative; }
+        .card-controls { display: flex; gap: 10px; margin-top: auto; z-index: 3; position: relative; }
         .card-controls button { flex: 1; padding: 10px; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 13px; }
         .btn-on { background: #22c55e; color: white; } .btn-on:hover { background: #16a34a; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4); }
         .btn-off { background: #ef4444; color: white; } .btn-off:hover { background: #dc2626; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4); }
@@ -173,7 +191,6 @@
                     </div>
                 </div>
 
-                <!-- Projector Card -->
                 <div class="card proj control-card off" id="proj-card">
                     <div class="card-header"><div class="icon-box"><i class="fa-solid fa-video"></i></div><h3>Projector Status</h3></div>
                     <div class="value" id="proj-val">OFF</div>
