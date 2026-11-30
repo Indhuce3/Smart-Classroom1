@@ -79,32 +79,43 @@
         }
 
         /* =========================================
-           🌀 SMART FAN ANIMATION (FIXED & BIGGER)
+           🌀 SMART FAN ANIMATION (Colorful & Cool)
            ========================================= */
         .card.fan.on { 
             border-color: #22d3ee; 
-            background: #ecfeff; 
-            box-shadow: 0 0 35px rgba(34, 211, 238, 0.5);
+            background: linear-gradient(135deg, #ecfeff, #cffafe); /* Cool Blue Background */
+            box-shadow: 0 0 45px rgba(34, 211, 238, 0.6);
         }
+        
+        /* Multi-color Wind Effect */
         .card.fan.on::before {
             content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-            background: conic-gradient(from 0deg, transparent, rgba(165, 243, 252, 0.5), transparent);
-            animation: fanWind 1.5s linear infinite;
+            background: conic-gradient(from 0deg, #22d3ee, #3b82f6, #8b5cf6, #22d3ee, transparent);
+            animation: fanWind 1s linear infinite;
             z-index: 1;
+            opacity: 0.3;
+            border-radius: 50%;
         }
+        
         .card.fan.on .icon-box { 
-            background: #a5f3fc; color: #0891b2; 
-            box-shadow: 0 0 25px #67e8f9;
+            background: #ffffff; 
+            color: #0891b2; 
+            box-shadow: 0 0 25px #67e8f9, 0 0 10px #ffffff inset;
+            border: 2px solid #22d3ee;
         }
         
-        /* ஐகான் பெரிசா + வேகமா சுத்தும் */
+        /* பெரிசா + மிக வேகமா சுத்தும் */
         .card.fan.on .icon-box i { 
-            font-size: 36px;
-            animation: spinFast 0.3s linear infinite; 
-            text-shadow: 0 0 15px #0891b2;
+            font-size: 38px;
+            animation: spinFast 0.15s linear infinite; 
+            text-shadow: 0 0 20px #0891b2, 0 0 10px #22d3ee;
         }
         
-        @keyframes fanWind { 100% { transform: rotate(360deg); } }
+        @keyframes fanWind { 
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); } 
+        }
         @keyframes spinFast { 100% { transform: rotate(360deg); } }
 
         /* =========================================
