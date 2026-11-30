@@ -10,70 +10,129 @@
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        body { background-color: #f0f2f5; color: #333; display: flex; height: 100vh; overflow: hidden; }
+        body { background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%); color: #333; display: flex; height: 100vh; overflow: hidden; }
         
-        /* Sidebar Styling */
-        .sidebar { width: 250px; background: #1e293b; color: white; display: flex; flex-direction: column; padding: 20px; }
+        .sidebar { width: 250px; background: #1e293b; color: white; display: flex; flex-direction: column; padding: 20px; box-shadow: 4px 0 15px rgba(0,0,0,0.1); z-index: 10; }
         .sidebar h2 { font-size: 20px; margin-bottom: 30px; display: flex; align-items: center; gap: 10px; color: #38bdf8; }
         .sidebar a { color: #94a3b8; text-decoration: none; padding: 12px 15px; border-radius: 8px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; transition: 0.3s; cursor: pointer; }
-        .sidebar a:hover, .sidebar a.active { background: #334155; color: white; }
+        .sidebar a:hover, .sidebar a.active { background: #334155; color: white; transform: translateX(5px); }
 
-        /* Main Content Styling */
         .main-content { flex: 1; padding: 30px; overflow-y: auto; position: relative; }
-        
-        /* Page Sections (Hide by default) */
-        .page-section { display: none; animation: fadeIn 0.3s ease-in-out; }
-        .page-section.active-page { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .page-section { display: none; }
+        .page-section.active-page { display: block; animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes slideUpFade { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
 
         .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
-        .header h1 { font-size: 24px; color: #1e293b; }
-        .status { background: #dcfce7; color: #166534; padding: 5px 15px; border-radius: 20px; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 5px; }
+        .header h1 { font-size: 26px; color: #0f172a; font-weight: 700; text-shadow: 1px 1px 2px rgba(255,255,255,0.8); }
+        .status { background: rgba(220, 252, 231, 0.8); color: #166534; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(34, 197, 94, 0.15); backdrop-filter: blur(5px); }
         .status .dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: blink 1.5s infinite; }
-        @keyframes blink { 50% { opacity: 0.5; } }
+        @keyframes blink { 50% { opacity: 0.3; } }
 
-        /* Card Grid Styling */
-        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
-        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; position: relative; transition: transform 0.3s; }
-        .card:hover { transform: translateY(-5px); }
-        .card i { font-size: 28px; margin-bottom: 15px; }
-        .card h3 { font-size: 14px; color: #64748b; font-weight: 500; margin-bottom: 10px; }
-        .card .value { font-size: 32px; font-weight: 700; color: #0f172a; }
-        .card .value small { font-size: 16px; color: #94a3b8; font-weight: 400; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-bottom: 30px; }
+        .card { background: rgba(255, 255, 255, 0.95); padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); display: flex; flex-direction: column; position: relative; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); border: 1px solid rgba(255,255,255,0.5); backdrop-filter: blur(10px); opacity: 0; animation: cardEntry 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .card:nth-child(1) { animation-delay: 0.1s; } .card:nth-child(2) { animation-delay: 0.2s; } .card:nth-child(3) { animation-delay: 0.3s; } .card:nth-child(4) { animation-delay: 0.4s; } .card:nth-child(5) { animation-delay: 0.5s; } .card:nth-child(6) { animation-delay: 0.6s; }
+        @keyframes cardEntry { 0% { opacity: 0; transform: translateY(30px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+        .card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
         
-        .card.students i { color: #3b82f6; }
-        .card.temp i { color: #ef4444; }
-        .card.light i { color: #eab308; }
-        .card.fan i { color: #06b6d4; }
-        .card.proj i { color: #8b5cf6; }
-        .card.energy i { color: #10b981; }
-
-        .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-block; margin-top: 10px; width: fit-content; }
-        .badge.on { background: #dcfce7; color: #166534; }
-        .badge.off { background: #fee2e2; color: #991b1b; }
-
-        .bottom-section { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .panel { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .panel h3 { font-size: 18px; color: #1e293b; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; }
+        .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .icon-box { width: 50px; height: 50px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 22px; transition: 0.3s; z-index: 2; }
+        .card h3 { font-size: 15px; color: #64748b; font-weight: 600; z-index: 2; }
+        .card .value { font-size: 36px; font-weight: 700; color: #0f172a; margin-bottom: 15px; display: flex; align-items: baseline; gap: 5px; transition: 0.3s; z-index: 2;}
+        .card .value.updated { animation: popNumber 0.4s ease-out; color: #3b82f6; }
+        @keyframes popNumber { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+        .card .value small { font-size: 16px; color: #94a3b8; font-weight: 500; }
         
-        .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
-        button { padding: 10px 20px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
-        .btn-on { background: #22c55e; color: white; }
-        .btn-on:hover { background: #16a34a; }
-        .btn-off { background: #ef4444; color: white; }
-        .btn-off:hover { background: #dc2626; }
+        .card.students .icon-box { background: #e0f2fe; color: #0ea5e9; }
+        .card.temp .icon-box { background: #ffe4e6; color: #f43f5e; }
+        .card.energy .icon-box { background: #dcfce7; color: #22c55e; }
 
+        .card.control-card { border: 2px solid transparent; }
+        
+        /* Light Animation */
+        .card.light.on { border-color: #facc15; background: #fefce8; }
+        .card.light.on .icon-box { background: #fef08a; color: #ca8a04; animation: glowLight 1.5s infinite alternate; }
+        .card.light.off .icon-box { background: #f1f5f9; color: #94a3b8; }
+        @keyframes glowLight { 0% { box-shadow: 0 0 5px #fde047; } 100% { box-shadow: 0 0 25px #fde047, 0 0 10px #fef08a inset; } }
+
+        /* Fan Animation */
+        .card.fan.on { border-color: #22d3ee; background: #ecfeff; }
+        .card.fan.on .icon-box { background: #a5f3fc; color: #0891b2; }
+        .card.fan.on .icon-box i { animation: spin 1s linear infinite; }
+        .card.fan.off .icon-box { background: #f1f5f9; color: #94a3b8; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* 🌟 NEW Projector Screen Animation 🌟 */
+        .card.proj { overflow: hidden; border: 2px solid transparent; position: relative; }
+        .card.proj .icon-box { background: #f3e8ff; color: #a855f7; }
+        
+        .card.proj.on {
+            border-color: #a855f7;
+            background: #0f172a; /* ஸ்கிரீன் இருட்டா இருக்கும் */
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+            color: white;
+        }
+        
+        /* ப்ரொஜெக்டர் ON ஆனா கார்டுல தோன்றும் ஸ்கேன் லைன் (Scan Line) */
+        .card.proj.on::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(168, 85, 247, 0.5), transparent);
+            animation: scanline 2s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes scanline {
+            0% { top: -100%; }
+            100% { top: 100%; }
+        }
+
+        /* ON ஆனதும் Text வெள்ளையா மாறும் */
+        .card.proj.on h3, .card.proj.on .value { color: white; }
+        .card.proj.on .icon-box { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+
+        /* ப்ரொஜெக்டர் ஸ்கிரீன் லைட் (Radial Glow) */
+        .card.proj.on::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 60%);
+            z-index: 1;
+        }
+
+        /* வீடியோ ஐகான் பல்ஸ் ஆகும் */
+        .card.proj.on .icon-box i {
+            animation: projPulse 1.5s infinite alternate;
+        }
+        @keyframes projPulse {
+            0% { transform: scale(1); text-shadow: 0 0 5px #a855f7; }
+            100% { transform: scale(1.1); text-shadow: 0 0 20px #d8b4fe; }
+        }
+
+        .card-controls { display: flex; gap: 10px; margin-top: auto; z-index: 2; position: relative; }
+        .card-controls button { flex: 1; padding: 10px; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 13px; }
+        .btn-on { background: #22c55e; color: white; } .btn-on:hover { background: #16a34a; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4); }
+        .btn-off { background: #ef4444; color: white; } .btn-off:hover { background: #dc2626; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4); }
+        .card-controls button:active { transform: scale(0.92); }
+        .card-controls button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .bottom-section { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .panel { background: rgba(255,255,255,0.95); padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid rgba(255,255,255,0.5); backdrop-filter: blur(10px); opacity: 0; animation: cardEntry 0.6s 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .panel h3 { font-size: 18px; color: #1e293b; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; }
         .chart-container { position: relative; height: 250px; width: 100%; }
         
-        /* Settings Page Styling */
-        .settings-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); max-width: 600px; }
-        .settings-card p { margin-bottom: 15px; color: #64748b; }
-        .settings-card input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: 'Poppins'; }
+        .settings-card { background: rgba(255,255,255,0.95); padding: 35px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); max-width: 600px; border: 1px solid rgba(255,255,255,0.5); opacity: 0; animation: cardEntry 0.5s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .settings-card p { margin-bottom: 10px; color: #475569; font-weight: 500; font-size: 14px; }
+        .settings-card input { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: 'Poppins'; font-size: 14px; outline: none; transition: 0.3s; background: #f8fafc; }
+        .settings-card input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); background: white; transform: scale(1.01); }
     </style>
 </head>
 <body>
 
-    <!-- Sidebar -->
     <div class="sidebar">
         <h2><i class="fa-solid fa-microchip"></i> Smart Classroom</h2>
         <a onclick="showPage('dashboard-page', this)" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
@@ -81,10 +140,7 @@
         <a onclick="showPage('settings-page', this)"><i class="fa-solid fa-gear"></i> Settings</a>
     </div>
 
-    <!-- Main Content -->
     <div class="main-content">
-        
-        <!-- PAGE 1: DASHBOARD -->
         <div id="dashboard-page" class="page-section active-page">
             <div class="header">
                 <h1>Classroom Overview</h1>
@@ -93,192 +149,155 @@
 
             <div class="grid-container">
                 <div class="card students">
-                    <i class="fa-solid fa-users"></i>
-                    <h3>Students Count</h3>
+                    <div class="card-header"><div class="icon-box"><i class="fa-solid fa-users"></i></div><h3>Students Count</h3></div>
                     <div class="value" id="count">0</div>
                 </div>
                 <div class="card temp">
-                    <i class="fa-solid fa-temperature-half"></i>
-                    <h3>Room Temperature</h3>
-                    <div class="value" id="temp">--<small>°C</small></div>
+                    <div class="card-header"><div class="icon-box"><i class="fa-solid fa-temperature-half"></i></div><h3>Room Temperature</h3></div>
+                    <div class="value" id="temp">-- <small>°C</small></div>
                 </div>
-                <div class="card light">
-                    <i class="fa-solid fa-lightbulb"></i>
-                    <h3>Light Status</h3>
-                    <div class="value" id="light-val">--</div>
-                    <div class="badge" id="light-badge">--</div>
+                <div class="card light control-card off" id="light-card">
+                    <div class="card-header"><div class="icon-box"><i class="fa-solid fa-lightbulb"></i></div><h3>Smart Light</h3></div>
+                    <div class="value" id="light-val">OFF</div>
+                    <div class="card-controls">
+                        <button class="btn-on" id="btn-light-on" onclick="controlDevice('light', 1)">ON</button>
+                        <button class="btn-off" id="btn-light-off" onclick="controlDevice('light', 0)">OFF</button>
+                    </div>
                 </div>
-                <div class="card fan">
-                    <i class="fa-solid fa-fan"></i>
-                    <h3>Fan Status</h3>
-                    <div class="value" id="fan-val">--</div>
-                    <div class="badge" id="fan-badge">--</div>
+                <div class="card fan control-card off" id="fan-card">
+                    <div class="card-header"><div class="icon-box"><i class="fa-solid fa-fan"></i></div><h3>Smart Fan</h3></div>
+                    <div class="value" id="fan-val">OFF</div>
+                    <div class="card-controls">
+                        <button class="btn-on" id="btn-fan-on" onclick="controlDevice('fan', 1)">ON</button>
+                        <button class="btn-off" id="btn-fan-off" onclick="controlDevice('fan', 0)">OFF</button>
+                    </div>
                 </div>
-                <div class="card proj">
-                    <i class="fa-solid fa-video"></i>
-                    <h3>Projector Status</h3>
-                    <div class="value" id="proj-val">--</div>
-                    <div class="badge" id="proj-badge">--</div>
+
+                <!-- Projector Card -->
+                <div class="card proj control-card off" id="proj-card">
+                    <div class="card-header"><div class="icon-box"><i class="fa-solid fa-video"></i></div><h3>Projector Status</h3></div>
+                    <div class="value" id="proj-val">OFF</div>
+                    <div class="card-controls">
+                        <button class="btn-on" id="btn-proj-on" onclick="controlDevice('projector', 1)">ON</button>
+                        <button class="btn-off" id="btn-proj-off" onclick="controlDevice('projector', 0)">OFF</button>
+                    </div>
                 </div>
+
                 <div class="card energy">
-                    <i class="fa-solid fa-plug-circle-bolt"></i>
-                    <h3>Energy Usage</h3>
-                    <div class="value" id="energy">0<small> Units</small></div>
+                    <div class="card-header"><div class="icon-box"><i class="fa-solid fa-plug-circle-bolt"></i></div><h3>Energy Usage</h3></div>
+                    <div class="value" id="energy">0 <small>Units</small></div>
                 </div>
             </div>
 
             <div class="bottom-section">
-                <div class="panel">
-                    <h3>Manual Controls</h3>
-                    <div class="btn-group">
-                        <button class="btn-on" onclick="controlDevice('light', 1)"><i class="fa-solid fa-power-off"></i> Light ON</button>
-                        <button class="btn-off" onclick="controlDevice('light', 0)"><i class="fa-solid fa-power-off"></i> Light OFF</button>
-                        <button class="btn-on" onclick="controlDevice('fan', 1)"><i class="fa-solid fa-power-off"></i> Fan ON</button>
-                        <button class="btn-off" onclick="controlDevice('fan', 0)"><i class="fa-solid fa-power-off"></i> Fan OFF</button>
-                    </div>
-                </div>
-                <div class="panel">
+                <div class="panel" style="grid-column: span 2;">
                     <h3>Live Energy Consumption</h3>
-                    <div class="chart-container">
-                        <canvas id="energyChart"></canvas>
-                    </div>
+                    <div class="chart-container"><canvas id="energyChart"></canvas></div>
                 </div>
             </div>
         </div>
 
-        <!-- PAGE 2: ENERGY LOGS -->
         <div id="energy-page" class="page-section">
-            <div class="header">
-                <h1>Detailed Energy Logs</h1>
-            </div>
+            <div class="header"><h1>Detailed Energy Logs</h1></div>
             <div class="panel">
                 <h3>Weekly Usage Graph</h3>
-                <div class="chart-container" style="height: 400px;">
-                    <canvas id="energyChartFull"></canvas>
-                </div>
+                <div class="chart-container" style="height: 400px;"><canvas id="energyChartFull"></canvas></div>
             </div>
         </div>
 
-        <!-- PAGE 3: SETTINGS -->
         <div id="settings-page" class="page-section">
-            <div class="header">
-                <h1>System Settings</h1>
-            </div>
+            <div class="header"><h1>System Settings</h1></div>
             <div class="settings-card">
-                <h3>Classroom Configurations</h3>
-                <br>
+                <h3>Classroom Configurations</h3><br>
                 <p>Temperature Threshold (°C) - Fan turns ON above this value:</p>
                 <input type="number" value="28" id="temp-threshold">
-                
                 <p>Light Sensitivity (LDR Value) - Light turns ON below this value:</p>
                 <input type="number" value="2000" id="ldr-threshold">
-
-                <button class="btn-on" onclick="alert('Settings Saved Successfully!')"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
+                <button class="btn-on" style="width: 100%; padding: 12px; font-size: 15px; border-radius: 10px;" onclick="alert('Settings Saved Successfully!')"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
             </div>
         </div>
-
     </div>
 
-    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
     <script>
-        // ⚠️ இங்கே உங்க Firebase Config-ஐ பேஸ்ட் பண்ணுங்க ⚠️
         const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            apiKey: "AIzaSyCvnG3K7mJ-WKSlsqioGrlLrwaPeNPlPZY",
+            authDomain: "smart-classroom-iot-b3ae6.firebaseapp.com",
             databaseURL: "https://smart-classroom-iot-b3ae6-default-rtdb.firebaseio.com", 
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT_ID.appspot.com",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
+            projectId: "smart-classroom-iot-b3ae6",
+            storageBucket: "smart-classroom-iot-b3ae6.appspot.com",
+            messagingSenderId: "779337836077",
+            appId: "1:779337836077:web:19bbd63d768ed689653aa4"
         };
 
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
 
-        // --- 1. Page Navigation Logic ---
         function showPage(pageId, element) {
-            // Hide all pages
-            document.querySelectorAll('.page-section').forEach(page => {
-                page.classList.remove('active-page');
-            });
-            // Show selected page
+            document.querySelectorAll('.page-section').forEach(page => page.classList.remove('active-page'));
             document.getElementById(pageId).classList.add('active-page');
-            
-            // Update sidebar active state
-            document.querySelectorAll('.sidebar a').forEach(link => {
-                link.classList.remove('active');
-            });
+            document.querySelectorAll('.sidebar a').forEach(link => link.classList.remove('active'));
             element.classList.add('active');
         }
 
-        // --- 2. Data Listeners ---
-        db.ref('classroom/students_count').on('value', (snap) => {
-            document.getElementById('count').innerText = snap.val() || 0;
-        });
+        function animateValue(id, newValue) {
+            const el = document.getElementById(id);
+            if (el.innerText != newValue) { el.classList.remove('updated'); void el.offsetWidth; el.classList.add('updated'); }
+            el.innerText = newValue;
+        }
 
+        db.ref('classroom/students_count').on('value', (snap) => { animateValue('count', snap.val() || 0); });
         db.ref('classroom/temperature').on('value', (snap) => {
             const val = snap.val() || '--';
-            document.getElementById('temp').innerHTML = val + '<small>°C</small>';
+            const el = document.getElementById('temp');
+            if(el.innerText.indexOf(val) === -1) { el.classList.remove('updated'); void el.offsetWidth; el.classList.add('updated'); }
+            el.innerHTML = val + ' <small>°C</small>';
         });
 
-        function updateDeviceUI(status, valId, badgeId) {
+        function updateDeviceUI(status, valId, cardId, btnOnId, btnOffId) {
             const valEl = document.getElementById(valId);
-            const badgeEl = document.getElementById(badgeId);
+            const cardEl = document.getElementById(cardId);
+            const btnOn = document.getElementById(btnOnId);
+            const btnOff = document.getElementById(btnOffId);
+
             if (status === 1) {
-                valEl.innerText = "ON"; badgeEl.innerText = "Active"; badgeEl.className = "badge on";
+                valEl.innerText = "ON";
+                cardEl.classList.remove('off');
+                cardEl.classList.add('on');
+                btnOn.disabled = true;
+                btnOff.disabled = false;
             } else {
-                valEl.innerText = "OFF"; badgeEl.innerText = "Inactive"; badgeEl.className = "badge off";
+                valEl.innerText = "OFF";
+                cardEl.classList.remove('on');
+                cardEl.classList.add('off');
+                btnOn.disabled = false;
+                btnOff.disabled = true;
             }
         }
 
-        db.ref('classroom/light_status').on('value', (snap) => updateDeviceUI(snap.val(), 'light-val', 'light-badge'));
-        db.ref('classroom/fan_status').on('value', (snap) => updateDeviceUI(snap.val(), 'fan-val', 'fan-badge'));
-        db.ref('classroom/projector_status').on('value', (snap) => updateDeviceUI(snap.val(), 'proj-val', 'proj-badge'));
+        db.ref('classroom/light_status').on('value', (snap) => { updateDeviceUI(snap.val(), 'light-val', 'light-card', 'btn-light-on', 'btn-light-off'); });
+        db.ref('classroom/fan_status').on('value', (snap) => { updateDeviceUI(snap.val(), 'fan-val', 'fan-card', 'btn-fan-on', 'btn-fan-off'); });
+        db.ref('classroom/projector_status').on('value', (snap) => { updateDeviceUI(snap.val(), 'proj-val', 'proj-card', 'btn-proj-on', 'btn-proj-off'); });
+        db.ref('classroom/energy_units').on('value', (snap) => { animateValue('energy', (snap.val() || 0) + ' Units'); });
 
-        db.ref('classroom/energy_units').on('value', (snap) => {
-            document.getElementById('energy').innerHTML = (snap.val() || 0) + '<small> Units</small>';
-        });
-
-        // --- 3. Manual Control ---
         function controlDevice(device, status) {
             db.ref('classroom/' + device + '_status').set(status)
                 .catch((error) => { alert("Error: " + error.message); });
         }
 
-        // --- 4. Chart.js Implementation ---
-        // Small Chart in Dashboard
         const ctx1 = document.getElementById('energyChart').getContext('2d');
         new Chart(ctx1, {
             type: 'line',
-            data: {
-                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-                datasets: [{
-                    label: 'Energy (Units)',
-                    data: [12, 19, 15, 25, 22, 10, 5],
-                    borderColor: '#10b981',
-                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                    borderWidth: 2, fill: true, tension: 0.4
-                }]
-            },
+            data: { labels: ['10 AM', '11 AM', '12 PM', '1 PM', '2 PM', '3 PM', '4 PM'], datasets: [{ label: 'Energy (Units)', data: [5, 8, 12, 10, 15, 9, 6], borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.15)', borderWidth: 3, fill: true, tension: 0.4, pointBackgroundColor: '#10b981' }] },
             options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
         });
 
-        // Big Chart in Energy Logs Page
         const ctx2 = document.getElementById('energyChartFull').getContext('2d');
         new Chart(ctx2, {
             type: 'bar',
-            data: {
-                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-                datasets: [{
-                    label: 'Monthly Energy Consumption (Units)',
-                    data: [120, 150, 110, 180],
-                    backgroundColor: '#3b82f6',
-                    borderRadius: 5
-                }]
-            },
+            data: { labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], datasets: [{ label: 'Monthly Energy Consumption (Units)', data: [120, 150, 110, 180], backgroundColor: '#3b82f6', borderRadius: 8 }] },
             options: { responsive: true, maintainAspectRatio: false }
         });
     </script>
